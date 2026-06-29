@@ -44,14 +44,17 @@ export interface Product {
   name: string
   sku: string
   description: string
+  mrp?: number
   price: number
   categoryId: string
   categoryName: string
   subcategoryId?: string
+  skinType?: string
   variant?: string
   stock: number
   status: 'active' | 'inactive'
   image: string
+  images?: string[]
   tags: string[]
   compatibleDeviceIds: string[]
   createdAt: string
@@ -111,6 +114,8 @@ export interface Coupon {
   code: string
   discountType: DiscountType
   discountValue: number
+  minimumOrder?: number
+  maxDiscountAmount?: number
   startDate: string
   endDate: string
   status: 'active' | 'disabled'

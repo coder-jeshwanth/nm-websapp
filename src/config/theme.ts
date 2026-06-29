@@ -9,9 +9,9 @@ export const theme = {
     textSecondary: '#B3B3B3',
   },
   company: {
-    name: 'NM Skins',
+    name: 'National Mobile Bangalore',
     tagline: 'Premium Skins & Accessories',
-    email: 'admin@nmskins.com',
+    email: 'admin@nationalmobilebangalore.com',
   },
 } as const
 

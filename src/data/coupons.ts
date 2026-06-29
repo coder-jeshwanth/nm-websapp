@@ -15,8 +15,8 @@ export const coupons: Coupon[] = [
   {
     id: 'c2',
     code: 'SAVE15',
-    discountType: 'fixed',
-    discountValue: 150,
+    discountType: 'percentage',
+    discountValue: 15,
     startDate: '2024-06-01',
     endDate: '2025-06-30',
     status: 'active',
@@ -25,7 +25,7 @@ export const coupons: Coupon[] = [
   },
   {
     id: 'c3',
-    code: 'NMSKINS20',
+    code: 'NATIONALMOBILEBANGALORE20',
     discountType: 'percentage',
     discountValue: 20,
     startDate: '2024-11-01',
@@ -37,8 +37,8 @@ export const coupons: Coupon[] = [
   {
     id: 'c4',
     code: 'FLAT99',
-    discountType: 'fixed',
-    discountValue: 99,
+    discountType: 'percentage',
+    discountValue: 10,
     startDate: '2024-03-01',
     endDate: '2024-12-31',
     status: 'disabled',

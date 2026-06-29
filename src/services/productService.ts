@@ -4,6 +4,12 @@ import { categoryService } from '@/services/categoryService'
 import { loadFromStorage, saveToStorage, STORAGE_KEYS } from '@/utils/storage'
 import { simulateDelay } from '@/utils/serviceHelpers'
 import { notificationService } from '@/services/notificationService'
+import { normalizeProductImages } from '@/utils/productImages'
+
+function withNormalizedImages<T extends { image?: string; images?: string[] }>(product: T): T & { image: string; images: string[] } {
+  const { image, images } = normalizeProductImages(product)
+  return { ...product, image, images }
+}
 
 let productsStore: Product[] = loadFromStorage(STORAGE_KEYS.products, initialProducts)
 
@@ -38,19 +44,23 @@ async function syncStockAlerts(): Promise<void> {
 export const productService = {
   async getAll(): Promise<Product[]> {
     await simulateDelay(300)
-    return [...productsStore]
+    return productsStore.map(withNormalizedImages)
   },
 
   async getById(id: string): Promise<Product | undefined> {
     await simulateDelay(200)
-    return productsStore.find((p) => p.id === id)
+    const product = productsStore.find((p) => p.id === id)
+    return product ? withNormalizedImages(product) : undefined
   },
 
   async create(product: Omit<Product, 'id' | 'createdAt'>): Promise<Product> {
     await simulateDelay(400)
     const sku = product.sku.trim() || generateProductSku(product.categoryId)
+    const { image, images } = normalizeProductImages(product)
     const newProduct: Product = {
       ...product,
+      image,
+      images,
       sku,
       id: String(Date.now()),
       createdAt: new Date().toISOString().split('T')[0],
@@ -65,10 +75,12 @@ export const productService = {
     await simulateDelay(400)
     const index = productsStore.findIndex((p) => p.id === id)
     if (index === -1) throw new Error('Product not found')
-    productsStore[index] = { ...productsStore[index], ...updates }
+    const merged = { ...productsStore[index], ...updates }
+    const { image, images } = normalizeProductImages(merged)
+    productsStore[index] = { ...merged, image, images }
     persist()
     await syncStockAlerts()
-    return productsStore[index]
+    return withNormalizedImages(productsStore[index])
   },
 
   async delete(id: string): Promise<void> {
@@ -88,6 +100,7 @@ export const productService = {
         p.categoryName.toLowerCase().includes(q) ||
         p.description.toLowerCase().includes(q) ||
         (p.variant && p.variant.toLowerCase().includes(q)) ||
+        (p.skinType && p.skinType.toLowerCase().includes(q)) ||
         p.tags.some((tag) => tag.toLowerCase().includes(q)),
     )
   },

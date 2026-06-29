@@ -6,8 +6,8 @@ import { applyBrandTheme } from '@/utils/applyBrandTheme'
 export const SETTINGS_UPDATED_EVENT = 'nm-settings-updated'
 
 const DEFAULT_STORE: StoreSettings = {
-  storeName: 'NM Skins',
-  storeEmail: 'contact@nmskins.com',
+  storeName: 'National Mobile Bangalore',
+  storeEmail: 'contact@nationalmobilebangalore.com',
   storePhone: '+91 98765 43210',
   storeAddress: '42, Koramangala 5th Block, Bengaluru, Karnataka 560095',
   currency: 'INR',

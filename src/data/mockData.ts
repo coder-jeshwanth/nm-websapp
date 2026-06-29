@@ -15,7 +15,7 @@ export { activities, customerGrowthData, dashboardStats, revenueData, topProduct
 
 export const mockUser: User = {
   id: '1',
-  email: 'admin@nmskins.com',
+  email: 'admin@nationalmobilebangalore.com',
   name: 'Admin User',
   role: 'super_admin',
 }
@@ -24,7 +24,7 @@ export const staffMembers: StaffMember[] = [
   {
     id: '1',
     name: 'Admin User',
-    email: 'admin@nmskins.com',
+    email: 'admin@nationalmobilebangalore.com',
     role: 'super_admin',
     department: 'Management',
     status: 'active',
@@ -34,7 +34,7 @@ export const staffMembers: StaffMember[] = [
   {
     id: '2',
     name: 'John Manager',
-    email: 'john@nmskins.com',
+    email: 'john@nationalmobilebangalore.com',
     role: 'manager',
     department: 'Operations',
     status: 'active',
@@ -44,7 +44,7 @@ export const staffMembers: StaffMember[] = [
   {
     id: '3',
     name: 'Jane Admin',
-    email: 'jane@nmskins.com',
+    email: 'jane@nationalmobilebangalore.com',
     role: 'admin',
     department: 'Sales',
     status: 'active',
@@ -54,7 +54,7 @@ export const staffMembers: StaffMember[] = [
   {
     id: '4',
     name: 'Bob Staff',
-    email: 'bob@nmskins.com',
+    email: 'bob@nationalmobilebangalore.com',
     role: 'staff',
     department: 'Support',
     status: 'active',
@@ -64,7 +64,7 @@ export const staffMembers: StaffMember[] = [
   {
     id: '5',
     name: 'Alice Support',
-    email: 'alice@nmskins.com',
+    email: 'alice@nationalmobilebangalore.com',
     role: 'staff',
     department: 'Support',
     status: 'inactive',

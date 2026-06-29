@@ -99,7 +99,7 @@ export default function Orders() {
       <Breadcrumb items={[{ label: 'Orders' }]} />
       <Card>
         <CardHeader
-          title="NM Skins Order Workflow"
+          title="National Mobile Bangalore Order Workflow"
           subtitle={`${filtered.length} orders`}
           action={<ExportCsvButton onClick={handleExportCsv} disabled={filtered.length === 0} />}
         />
@@ -118,7 +118,7 @@ export default function Orders() {
         </div>
 
         {filtered.length === 0 ? (
-          <EmptyState icon={ShoppingCart} title="No Orders Found" description="Orders will appear here once customers start purchasing NM Skins products." />
+          <EmptyState icon={ShoppingCart} title="No Orders Found" description="Orders will appear here once customers start purchasing National Mobile Bangalore products." />
         ) : (
           <>
             <div className="overflow-x-auto">

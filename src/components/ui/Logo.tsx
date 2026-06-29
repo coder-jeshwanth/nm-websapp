@@ -21,7 +21,7 @@ export function Logo({ size = 'md', showText = true }: LogoProps) {
       <div className={`${s.box} flex items-center justify-center shrink-0`}>
         <img
           src={nmLogo}
-          alt='NM Skins'
+          alt='National Mobile Bangalore'
           className='w-full h-full object-contain'
         />
       </div>

@@ -1,11 +1,11 @@
 import type { AuthResponse, LoginCredentials, User } from '@/types'
 import { mockUser } from '@/data/mockData'
 
-const AUTH_KEY = 'nmskins_auth'
-const TOKEN_KEY = 'nmskins_token'
+const AUTH_KEY = 'national_mobile_bangalore_auth'
+const TOKEN_KEY = 'national_mobile_bangalore_token'
 
 const MOCK_CREDENTIALS = {
-  email: 'admin@nmskins.com',
+  email: 'admin@nationalmobilebangalore.com',
   password: 'admin123',
 }
 

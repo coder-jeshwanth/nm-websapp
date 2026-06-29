@@ -52,7 +52,7 @@ export default function Login() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@nmskins.com"
+                placeholder="admin@nationalmobilebangalore.com"
                 className="pl-10"
                 required
               />
@@ -90,7 +90,7 @@ export default function Login() {
           </form>
 
           <p className="text-center text-xs text-text-secondary mt-6">
-            Demo: admin@nmskins.com / admin123
+            Demo: admin@nationalmobilebangalore.com / admin123
           </p>
         </div>
       </div>

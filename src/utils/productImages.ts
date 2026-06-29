@@ -23,10 +23,14 @@ const STYLE_MAP: Record<string, ProductImageStyle> = {
   Accessories: 'default',
 }
 
-const STYLE_STYLES: Record<ProductImageStyle, { gradient: string; pattern?: string; label: string }> = {
+const STYLE_STYLES: Record<
+  ProductImageStyle,
+  { gradient: string; pattern?: string; label: string }
+> = {
   'carbon-fiber': {
     gradient: 'linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%)',
-    pattern: 'repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255,255,255,0.03) 2px, rgba(255,255,255,0.03) 4px)',
+    pattern:
+      'repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255,255,255,0.03) 2px, rgba(255,255,255,0.03) 4px)',
     label: 'Carbon Fiber',
   },
   leather: {
@@ -38,13 +42,17 @@ const STYLE_STYLES: Record<ProductImageStyle, { gradient: string; pattern?: stri
     label: 'Anime',
   },
   'transparent-case': {
-    gradient: 'linear-gradient(135deg, rgba(252,115,9,0.15) 0%, rgba(255,255,255,0.05) 100%)',
-    pattern: 'radial-gradient(circle at 30% 30%, rgba(252,115,9,0.2) 0%, transparent 50%)',
+    gradient:
+      'linear-gradient(135deg, rgba(252,115,9,0.15) 0%, rgba(255,255,255,0.05) 100%)',
+    pattern:
+      'radial-gradient(circle at 30% 30%, rgba(252,115,9,0.2) 0%, transparent 50%)',
     label: 'Clear Case',
   },
   'screen-protector': {
-    gradient: 'linear-gradient(180deg, rgba(100,180,255,0.2) 0%, rgba(255,255,255,0.05) 100%)',
-    pattern: 'linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)',
+    gradient:
+      'linear-gradient(180deg, rgba(100,180,255,0.2) 0%, rgba(255,255,255,0.05) 100%)',
+    pattern:
+      'linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)',
     label: 'Screen Guard',
   },
   'console-wrap': {
@@ -61,18 +69,51 @@ const STYLE_STYLES: Record<ProductImageStyle, { gradient: string; pattern?: stri
   },
   default: {
     gradient: 'linear-gradient(135deg, #171717 0%, #2c2c2c 100%)',
-    pattern: 'radial-gradient(circle at 70% 30%, rgba(252,115,9,0.15) 0%, transparent 60%)',
-    label: 'NM Skins',
+    pattern:
+      'radial-gradient(circle at 70% 30%, rgba(252,115,9,0.15) 0%, transparent 60%)',
+    label: 'National Mobile Bangalore',
   },
 }
 
-export function getProductImageStyle(categoryName: string, tags: string[] = []): ProductImageStyle {
+export function getProductImageStyle(
+  categoryName: string,
+  tags: string[] = [],
+): ProductImageStyle {
   if (tags.includes('anime')) return 'anime'
   if (tags.includes('leather')) return 'leather'
   if (tags.includes('carbon-fiber')) return 'carbon-fiber'
   return STYLE_MAP[categoryName] || 'default'
 }
 
-export function getProductImageStyles(categoryName: string, tags: string[] = []) {
+export function getProductImageStyles(
+  categoryName: string,
+  tags: string[] = [],
+) {
   return STYLE_STYLES[getProductImageStyle(categoryName, tags)]
+}
+
+export function getProductImages(
+  product: Pick<{ image: string; images?: string[] }, 'image' | 'images'>,
+): string[] {
+  if (product.images?.length) return product.images
+  if (product.image) return [product.image]
+  return []
+}
+
+export function getProductPrimaryImage(
+  product: Pick<{ image: string; images?: string[] }, 'image' | 'images'>,
+): string {
+  return getProductImages(product)[0] ?? ''
+}
+
+export function normalizeProductImages(data: {
+  image?: string
+  images?: string[]
+}): { image: string; images: string[] } {
+  const images = data.images?.length
+    ? data.images
+    : data.image
+      ? [data.image]
+      : []
+  return { image: images[0] ?? '', images }
 }
