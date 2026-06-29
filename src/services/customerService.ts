@@ -1,5 +1,5 @@
-import type { Customer } from '@/types'
-import { customers as initialCustomers } from '@/data/mockData'
+import type { Customer, OrderItem } from '@/types'
+import { customers as initialCustomers, products } from '@/data/mockData'
 import { orderService } from './orderService'
 import { loadFromStorage, saveToStorage, STORAGE_KEYS } from '@/utils/storage'
 import { simulateDelay } from '@/utils/serviceHelpers'
@@ -13,6 +13,21 @@ function persist(): void {
 export const customerService = {
   async getAll(): Promise<Customer[]> {
     await simulateDelay(300)
+    // Recompute totals from orders to ensure totals are accurate
+    for (let i = 0; i < customersStore.length; i++) {
+      const c = customersStore[i]
+      const orders = await orderService.getByCustomerId(c.id)
+      const totalSpent = orders.reduce((s, o) => s + o.total, 0)
+      const totalOrders = orders.length
+      const latest = orders.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())[0]
+      customersStore[i] = {
+        ...c,
+        totalSpent,
+        totalOrders,
+        lastOrderDate: latest ? latest.createdAt : c.lastOrderDate,
+      }
+    }
+    persist()
     return [...customersStore]
   },
 
@@ -53,6 +68,50 @@ export const customerService = {
   async getPurchaseHistory(customerId: string) {
     await simulateDelay(300)
     return orderService.getByCustomerId(customerId)
+  },
+
+  async seedCustomerIfEmpty(customerId: string): Promise<void> {
+    await simulateDelay(200)
+    const orders = await orderService.getByCustomerId(customerId)
+    if (orders.length > 0) return
+    // create a small sample order for the customer
+    const customer = customersStore.find((c) => c.id === customerId)
+    if (!customer) return
+    const sampleItems: OrderItem[] = []
+    // pick up to 2 products deterministically
+    const start = Number(customerId) % products.length
+    for (let i = 0; i < 2; i++) {
+      const p = products[(start + i) % products.length]
+      sampleItems.push({ productId: p.id, productName: p.name, quantity: 1, price: p.price })
+    }
+    const newOrder = await orderService.createForCustomer(customer, sampleItems)
+    // update customer totals based on all orders
+    const updatedOrders = await orderService.getByCustomerId(customerId)
+    const totalSpent = updatedOrders.reduce((s, o) => s + o.total, 0)
+    const totalOrders = updatedOrders.length
+    const latest = updatedOrders.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())[0]
+    const idx = customersStore.findIndex((c) => c.id === customerId)
+    if (idx !== -1) {
+      customersStore[idx] = {
+        ...customersStore[idx],
+        totalSpent,
+        totalOrders,
+        lastOrderDate: latest ? latest.createdAt : customersStore[idx].lastOrderDate,
+      }
+      persist()
+    }
+  },
+
+  async getWishlist(customerId: string) {
+    await simulateDelay(150)
+    const start = Number(customerId) % products.length
+    return [products[start], products[(start + 2) % products.length]]
+  },
+
+  async getCart(customerId: string) {
+    await simulateDelay(150)
+    const start = (Number(customerId) + 3) % products.length
+    return [products[start]]
   },
 
   async getStatistics() {

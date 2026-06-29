@@ -46,6 +46,8 @@ export const customers: Customer[] = Array.from({ length: 100 }, (_, i) => {
     phone: `+91 ${randomInt(rand, 70000, 99999)} ${randomInt(rand, 10000, 99999)}`,
     city: location.city,
     state: location.state,
+    age: randomInt(rand, 18, 70),
+    gender: rand() > 0.02 ? (rand() > 0.5 ? 'Male' : 'Female') : 'Other',
     totalOrders: 0,
     totalSpent: 0,
     lastOrderDate: formatDate(joinedDaysAgo),

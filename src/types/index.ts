@@ -130,6 +130,11 @@ export interface Customer {
   phone: string
   city: string
   state: string
+  age?: number
+  gender?: 'Male' | 'Female' | 'Other'
+  company?: string
+  membershipTier?: string
+  address?: string
   totalOrders: number
   totalSpent: number
   lastOrderDate: string

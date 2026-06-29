@@ -1,5 +1,5 @@
 import { ORDER_STATUS_CONFIG } from '@/utils/orderStatus'
-import type { Order, OrderStatus } from '@/types'
+import type { Order, OrderStatus, OrderItem, Customer } from '@/types'
 import { orders as initialOrders } from '@/data/mockData'
 import { loadFromStorage, saveToStorage, STORAGE_KEYS } from '@/utils/storage'
 import { simulateDelay } from '@/utils/serviceHelpers'
@@ -57,5 +57,29 @@ export const orderService = {
   async getByCustomerId(customerId: string): Promise<Order[]> {
     await simulateDelay(200)
     return ordersStore.filter((o) => o.customerId === customerId)
+  },
+
+  async createForCustomer(customer: Customer, items: OrderItem[]): Promise<Order> {
+    await simulateDelay(300)
+    const now = new Date().toISOString()
+    const total = items.reduce((s, it) => s + it.price * it.quantity, 0)
+    const newOrder: Order = {
+      id: String(Date.now()) + Math.floor(Math.random() * 1000),
+      orderNumber: `ORD-${Math.floor(Math.random() * 900000) + 100000}`,
+      customerId: customer.id,
+      customerName: customer.name,
+      customerEmail: customer.email,
+      items,
+      total,
+      status: 'pending',
+      timeline: [
+        { status: 'pending', label: ORDER_STATUS_CONFIG.pending.label, timestamp: now },
+      ],
+      createdAt: now,
+      updatedAt: now,
+    }
+    ordersStore.unshift(newOrder)
+    persist()
+    return newOrder
   },
 }
