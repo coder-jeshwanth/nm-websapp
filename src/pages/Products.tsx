@@ -684,7 +684,6 @@ export default function Products() {
               label='Category'
               value={form.categoryId}
               onChange={(e) => handleCategoryChange(e.target.value)}
-              placeholder='Select category'
               options={activeCategories.map((c) => ({
                 value: c.id,
                 label: c.name,

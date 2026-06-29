@@ -12,6 +12,7 @@ const Dashboard = lazy(() => import('@/pages/Dashboard'))
 const Devices = lazy(() => import('@/pages/Devices'))
 const Login = lazy(() => import('@/pages/Login'))
 const Orders = lazy(() => import('@/pages/Orders'))
+const OrderDetail = lazy(() => import('@/pages/OrderDetail'))
 const Products = lazy(() => import('@/pages/Products'))
 const Settings = lazy(() => import('@/pages/Settings'))
 const Staff = lazy(() => import('@/pages/Staff'))
@@ -57,6 +58,7 @@ export function AppRoutes() {
           <Route path="/categories" element={<LazyPage><Categories /></LazyPage>} />
           <Route path="/devices" element={<LazyPage><Devices /></LazyPage>} />
           <Route path="/orders" element={<LazyPage><Orders /></LazyPage>} />
+          <Route path="/orders/:id" element={<LazyPage><OrderDetail /></LazyPage>} />
           <Route path="/customers" element={<LazyPage><Customers /></LazyPage>} />
           <Route path="/coupons" element={<LazyPage><Coupons /></LazyPage>} />
           <Route path="/staff" element={<LazyPage><Staff /></LazyPage>} />

@@ -30,7 +30,8 @@ function formatOrderDate(dateString: string): string {
   })
 }
 
-function formatPaymentMethod(method: Order['paymentMethod']): string {
+function formatPaymentMethod(method: string | undefined): string {
+  if (!method) return 'N/A'
   if (method === 'credit_debit_card') return 'Credit / Debit Card'
   return method.toUpperCase()
 }
@@ -270,7 +271,7 @@ export default function Orders() {
                       </td>
                       <td className="py-3 px-4 text-sm text-text whitespace-nowrap">{formatOrderDate(order.createdAt)}</td>
                       <td className="py-3 px-4 text-sm font-medium text-text whitespace-nowrap">{formatINR(order.total)}</td>
-                      <td className="py-3 px-4 text-sm text-text whitespace-nowrap">{formatPaymentMethod(order.paymentMethod)}</td>
+                      <td className="py-3 px-4 text-sm text-text whitespace-nowrap">{formatPaymentMethod((order as Order & { paymentMethod?: string }).paymentMethod)}</td>
                       <td className="py-3 px-4">
                         <div className="relative w-40" onClick={(event) => event.stopPropagation()}>
                           <ChevronDown size={14} className={`pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 ${ORDER_STATUS_CONFIG[order.status].color}`} />
